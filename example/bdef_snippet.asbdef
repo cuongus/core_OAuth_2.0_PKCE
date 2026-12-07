@@ -1,0 +1,15 @@
+// Trích BDEF của app dùng core (unmanaged, static action). Thay ZD_MY_... bằng abstract entity của app.
+unmanaged implementation in class zbp_r_my_app unique;
+strict ( 2 );
+
+define behavior for ZR_MY_APP alias MyApp
+lock master
+authorization master ( global )
+{
+  static action StartLogin   parameter ZD_OAUTH_PKCE_LOGIN result [1] ZD_OAUTH_PKCE_STATUS;
+  static action ExchangeCode parameter ZD_OAUTH_PKCE_CODE  result [1] ZD_OAUTH_PKCE_STATUS;
+  static action LoginStatus  result [1] ZD_OAUTH_PKCE_STATUS;
+  static action Logout       result [1] ZD_OAUTH_PKCE_STATUS;
+  // action nghiệp vụ gọi API chuẩn bằng token lấy từ core
+  static action CallApi parameter ZD_MY_APP_INPUT result [0..*] ZD_MY_APP_RESULT;
+}
